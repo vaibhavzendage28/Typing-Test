@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enhanced Custom Keys Typing Test</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+  <div class="app-container">
+    <div class="card">
+      <h1>Custom Keys Typing Test</h1>
+      
+      <!-- Timer Display -->
+      <div class="timer-display">
+        <div class="timer-circle">
+          <div class="timer-bg" id="timerBg">
+            <div class="timer-inner">
+              <span id="timeDisplay">--:--</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="grossWpm">0</div>
+          <div class="stat-label">Gross WPM</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="netWpm">0</div>
+          <div class="stat-label">Net WPM</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="accuracy">0%</div>
+          <div class="stat-label">Accuracy</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="errors">0</div>
+          <div class="stat-label">Errors</div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls">
+        <div class="control-group">
+          <label for="keysInput">
+            Practice Keys
+            <div class="label-hint">Letters, digits, or symbols (e.g., asdfjkl;)</div>
+          </label>
+          <input
+            type="text"
+            id="keysInput"
+            placeholder="Enter characters to practice..."
+            value="asdfjkl;"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+        
+        <div class="control-group">
+          <label for="duration">Duration</label>
+          <select id="duration">
+            <option value="30">30 seconds</option>
+            <option value="60" selected>1 minute</option>
+            <option value="120">2 minutes</option>
+            <option value="300">5 minutes</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="expectedWpm">Target WPM</label>
+          <input type="number" id="expectedWpm" min="10" max="200" value="40" />
+        </div>
+
+        <div class="control-group">
+          <label for="style">Style</label>
+          <select id="style">
+            <option value="random">Random</option>
+            <option value="words">Words</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label>&nbsp;</label>
+          <button type="button" class="btn-primary" id="generateBtn">
+            Generate
+          </button>
+        </div>
+      </div>
+
+      <!-- Test Area -->
+      <div class="test-area">
+        <div class="target-text" id="targetText">
+          Click Generate to create your custom typing test
+        </div>
+        
+        <div class="input-area">
+          <textarea
+            id="inputBox"
+            placeholder="Start typing here..."
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="footer">
+        Your typing test will automatically start when you begin typing. Results will be displayed when the timer ends.
+      </div>
+    </div>
+  </div>
+
+  <!-- Results Modal -->
+  <div class="modal" id="resultsModal">
+    <div class="modal-content">
+      <h2>Test Complete!</h2>
+      <div class="results-grid" id="resultsGrid">
+        <!-- Results will be populated here -->
+      </div>
+      <button type="button" class="btn-primary" onclick="resetTest()">
+        Take Another Test
+      </button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  
+</body>
